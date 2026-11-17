@@ -2,25 +2,81 @@
 <html lang="zh-CN">
     <head>
         <meta charset="UTF-8" />
+        <meta name="theme-color" content="#0d1012" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>开包模拟</title>
-        <link rel="stylesheet" href="./styles/style.css" />
+        <title>开包模拟 · 奥术纪元</title>
+        <link rel="stylesheet" href="../styles/world-theme.css" />
+        <link rel="stylesheet" href="./styles/style.css?v=opening-20261116-5" />
     </head>
-    <body>
+    <body class="page-packer">
+        <header class="app-header">
+            <div class="masthead">
+                <a class="world-brand" href="https://yifeeeeei.github.io/EraOfArcane/" aria-label="奥术纪元主页">
+                    <img src="../resources/theme/emblem.png" alt="" width="52" height="52" />
+                    <span>奥术纪元<small>Era of Arcane</small></span>
+                </a>
+                <span class="edition">开包模拟</span>
+                <a class="world-link" href="https://yifeeeeei.github.io/EraOfArcane/" id="rules">主页 ↗</a>
+            </div>
+            <nav class="app-nav" aria-label="工具导航">
+                <a href="../">卡牌构筑</a>
+                <a href="../Arena/">竞技场</a>
+                <a href="./" aria-current="page">开包模拟</a>
+            </nav>
+        </header>
         <main class="packer-shell">
-            <section class="packer-title" aria-label="开包模拟">
-                <span>奥术纪元</span>
-                <strong>开包模拟</strong>
-                <p>点击卡牌翻开，或按空格逐张揭示。</p>
+            <section class="packer-intro">
+                <div>
+                    <p class="eyebrow">Arcane Collection</p>
+                    <h1>开包模拟</h1>
+                    <p class="intro-copy">解开封印，揭示属于这一包的六张卡牌。</p>
+                </div>
+                <div class="opening-stats" aria-label="累计开包统计">
+                    <div class="session-count"><span>已开</span><strong id="pack_count">0</strong><span>包</span></div>
+                    <div class="session-count" title="传奇与人物合计"><span>传奇级</span><strong id="rare_count">0</strong><span>张</span></div>
+                </div>
             </section>
-            <div class="container" aria-live="polite"></div>
+
+            <section class="opening-table" aria-label="开包区域" data-state="loading">
+                <div class="table-heading">
+                    <span id="table_title">等待开启</span>
+                    <span id="reveal_progress">每包 6 张</span>
+                </div>
+                <div class="sealed-scene" id="sealed_scene">
+                    <div class="seal-orbit" aria-hidden="true"></div>
+                    <button class="sealed-pack" id="sealed_pack" type="button" aria-label="开启卡包" disabled>
+                        <span class="pack-wordmark">Era of Arcane</span>
+                        <img src="../resources/theme/emblem.png" alt="" width="100" height="100" />
+                        <span class="pack-name">奥术纪元</span>
+                        <span class="pack-caption">六张卡牌 · 无限可能</span>
+                    </button>
+                    <p id="seal_hint">正在准备卡牌……</p>
+                </div>
+                <div class="container" id="pack_cards" hidden></div>
+                <div class="table-footer">
+                    <p id="pack_status" role="status" aria-live="polite">正在读取卡牌资料……</p>
+                    <div class="reveal-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+            </section>
+
+            <div class="opening-controls">
+                <p class="keyboard-hint"><kbd>Space</kbd> 开包或逐张揭示 <span>·</span> 点击已揭示的卡牌可放大</p>
+                <div class="action-group">
+                    <button id="reveal_all" class="secondary-action" type="button" disabled>全部揭示</button>
+                    <button id="openpack" class="primary-action" type="button" disabled>正在准备……</button>
+                </div>
+            </div>
         </main>
+        <dialog id="card_detail" aria-labelledby="detail_name">
+            <button id="close_detail" class="detail-close" type="button" aria-label="关闭卡牌详情">×</button>
+            <img id="detail_image" alt="" />
+            <h2 id="detail_name"></h2>
+            <p id="detail_kind"></p>
+        </dialog>
 
-        <button id="openpack" onclick="openpack()">开包!(空格)</button>
+        <script src="./scripts/global_vars.js?v=opening-20261116-5"></script>
 
-        <script src="./scripts/global_vars.js"></script>
-
-        <script src="./scripts/card_obj.js"></script>
-        <script src="./scripts/main.js"></script>
+        <script src="./scripts/card_obj.js?v=opening-20261116-5"></script>
+        <script src="./scripts/main.js?v=opening-20261116-5"></script>
     </body>
 </html>

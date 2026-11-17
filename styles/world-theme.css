@@ -1,0 +1,150 @@
+/* Shared with the visual language of the Era of Arcane world book. */
+@font-face {
+    font-family: Arcane;
+    src: url("../resources/theme/fonts/noto-serif-sc.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cinzel;
+    src: url("../resources/theme/fonts/cinzel.woff2") format("woff2");
+    font-weight: 400 900;
+    font-display: swap;
+}
+:root {
+    color-scheme: dark;
+    --bg: #0d1012;
+    --bg-2: #111819;
+    --panel: #191d1d;
+    --panel-2: #242a28;
+    --ink: #ddd5c5;
+    --muted: #afa99c;
+    --dim: #9b998e;
+    --line: #c9ab7045;
+    --line-strong: #c9ab7070;
+    --gold: #c9ab70;
+    --bright: #ebd5a2;
+    --soft: #c9ab7014;
+    --red: #d26455;
+    --card: #191d1d;
+    --card-ink: #ddd5c5;
+    --serif: Arcane, "Noto Serif SC", "Songti SC", SimSun, serif;
+    --display: Cinzel, var(--serif);
+}
+a { color: var(--bright); }
+a:hover { color: #fff1cc; }
+.app-header {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    display: block;
+    height: auto;
+    padding: 0;
+    background: #0d1012c9;
+}
+.app-header .masthead {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    min-height: 88px;
+    padding: 16px 28px;
+}
+.app-header .world-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--bright);
+    font: 600 23px/1.5 var(--serif);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.world-brand img { width: 52px; height: 52px; object-fit: contain; }
+.world-brand small {
+    display: block;
+    color: var(--gold);
+    font: 10px/1.8 var(--display);
+    letter-spacing: 0.2em;
+}
+.edition {
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+    color: var(--muted);
+    font: 17px/1.5 var(--serif);
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+}
+.app-header .world-link {
+    margin-left: auto;
+    border: 0;
+    padding: 8px 0;
+    background: transparent;
+    color: var(--gold);
+    font: 13px/1.5 var(--serif);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.app-header .app-nav {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    padding: 0 22px;
+    overflow-x: auto;
+    border-block: 1px solid var(--line);
+    background: #101516ed;
+    scrollbar-width: none;
+}
+.app-header .app-nav::-webkit-scrollbar { display: none; }
+.app-header .app-nav a,
+.app-header .app-nav .nav-button {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 48px;
+    margin: 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0 18px;
+    background: transparent;
+    color: var(--ink);
+    font: 14px/1.5 var(--serif);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: none;
+}
+.app-header .app-nav a:hover,
+.app-header .app-nav .nav-button:hover,
+.app-header .app-nav [aria-current="page"] {
+    border-bottom-color: var(--gold);
+    color: var(--bright);
+    background: var(--soft);
+}
+.app-header a:focus-visible,
+.app-header button:focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: -4px;
+}
+@media (max-width: 1080px) {
+    body .app-header { height: auto; padding: 0; }
+}
+@media (max-width: 720px) {
+    .app-header .masthead { min-height: 74px; gap: 14px; padding: 12px; }
+    .app-header .world-brand { gap: 8px; font-size: 18px; }
+    .world-brand img { width: 38px; height: 38px; }
+    .world-brand small { font-size: 8px; letter-spacing: 0.12em; }
+    .edition { padding-left: 14px; font-size: 14px; letter-spacing: 0.08em; }
+    .app-header .world-link { font-size: 11px; }
+    .app-header .app-nav { padding: 0 6px; }
+    .app-header .app-nav a,
+    .app-header .app-nav .nav-button { min-height: 42px; padding: 0 12px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+    .app-header .world-link { max-width: 4em; white-space: normal; text-align: right; }
+}

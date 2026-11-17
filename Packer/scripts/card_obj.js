@@ -1,137 +1,102 @@
 class CardObject {
-    constructor(cardNumber, frontImgUrl, backImgUrl, width, height) {
-        this.cardElement = document.createElement("div");
-        this.cardElement.id = cardNumber;
-        this.cardElement.style.width = width;
-        this.cardElement.style.height = height;
-        this.cardElement.classList.add("card");
-
-        this.glowElement = document.createElement("div");
-        this.glowElement.classList.add("glow");
-        if (cardNumber[0] == "4" || cardNumber[2] == "1") {
-            this.glowElement.classList.add("legend");
-        }
-
-        this.cardElement.appendChild(this.glowElement);
-
-        this.frontElement = document.createElement("img");
-        this.frontElement.classList.add("card-front");
-        this.cardElement.appendChild(this.frontElement);
-
-        this.backElement = document.createElement("img");
-        this.backElement.classList.add("card-back");
-        this.cardElement.appendChild(this.backElement);
-
-        this.frontElement.src = frontImgUrl;
-        this.backElement.src = backImgUrl;
-
+    constructor(info, index, onReveal, onInspect) {
+        this.info = info;
         this.frontup = false;
-        this.cardElement.classList.add("backup");
+        this.cardElement = document.createElement("button");
+        this.cardElement.type = "button";
+        this.cardElement.className = "card-slot backup";
+        this.cardElement.style.setProperty("--deal-delay", `${index * 85}ms`);
+        this.cardElement.setAttribute("aria-label", `揭示第 ${index + 1} 张卡牌`);
+        this.cardElement.disabled = true;
 
-        this.cardElement.addEventListener("click", () => {
-            this.frontup = !this.frontup;
-            if (this.frontup) {
-                this.cardElement.classList.remove("backup"); // 显示正面
-                this.cardElement.classList.add("frontup");
-                if (this.isLegend()) {
-                    this.playParticleEffect(1000, 400, "#f4b180ff");
-                } else {
-                    this.playParticleEffect(500, 200, "#f2f7d0ff");
-                }
-            } else {
-                this.cardElement.classList.add("backup"); // 显示背面
-                this.cardElement.classList.remove("frontup");
-            }
+        const card = document.createElement("span");
+        card.className = "card";
+        const back = document.createElement("span");
+        back.className = "card-back";
+        back.setAttribute("aria-hidden", "true");
+        const emblem = document.createElement("img");
+        emblem.src = "../resources/theme/emblem.png";
+        emblem.alt = "";
+        const inscription = document.createElement("span");
+        inscription.textContent = "Era of Arcane";
+        back.append(emblem, inscription);
+
+        const front = document.createElement("span");
+        front.className = "card-front";
+        front.setAttribute("aria-hidden", "true");
+        const fallback = document.createElement("span");
+        fallback.className = "image-fallback";
+        fallback.textContent = `${info.name}\n卡图加载中……`;
+        this.frontElement = document.createElement("img");
+        this.frontElement.alt = "";
+        this.frontElement.addEventListener("load", () => {
+            this.frontElement.classList.add("loaded");
+            fallback.hidden = true;
         });
+        this.frontElement.addEventListener("error", () => {
+            fallback.hidden = false;
+            fallback.textContent = `${info.name}\n卡图暂未载入`;
+        });
+        this.frontElement.src = `${imageRepoBase}/${info.output_path}`;
+        front.append(fallback, this.frontElement);
+        card.append(back, front);
+
+        this.caption = document.createElement("span");
+        this.caption.className = "card-caption";
+        const name = document.createElement("strong");
+        name.textContent = info.name;
+        const kind = document.createElement("small");
+        kind.textContent = this.kind();
+        this.caption.append(name, kind);
+        this.caption.setAttribute("aria-hidden", "true");
+        this.cardElement.append(card, this.caption);
+        this.cardElement.addEventListener("click", () => {
+            if (this.frontup) onInspect(this);
+            else this.reveal(onReveal);
+        });
+        this.onReveal = onReveal;
     }
 
     isLegend() {
-        if (this.cardElement.id[0] == "4") {
-            return true;
+        const number = String(this.info.number);
+        return number[0] === "4" || number[2] === "1";
+    }
+
+    kind() {
+        return getCardKind(this.info);
+    }
+
+    reveal(onReveal = this.onReveal) {
+        if (this.frontup || this.cardElement.disabled) return;
+        this.frontup = true;
+        this.cardElement.classList.replace("backup", "frontup");
+        this.cardElement.classList.toggle("legend", this.isLegend());
+        this.cardElement.setAttribute("aria-label", `查看${this.kind()}卡牌：${this.info.name}`);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            this.playParticleEffect();
         }
-        if (this.cardElement.id[2] == "1") {
-            return true;
-        }
-        return false;
+        onReveal(this);
     }
 
     setParent(parentNode) {
         parentNode.appendChild(this.cardElement);
     }
 
-    playParticleEffect(quantity = 60, size = 80, mainColor = "gold") {
-        const rect = this.cardElement.getBoundingClientRect();
-        const particleContainer = document.createElement("div");
-        particleContainer.classList.add("particle-container");
-        this.cardElement.appendChild(particleContainer);
-
-        for (let i = 0; i < quantity; i++) {
-            const particle = document.createElement("span");
-            particle.classList.add("particle");
-
-            // 随机决定从哪条边发射
-            const edge = Math.floor(Math.random() * 4); // 0:top, 1:right, 2:bottom, 3:left
-            let startX = 0,
-                startY = 0;
-
-            switch (edge) {
-                case 0: // top
-                    startX = Math.random() * rect.width;
-                    startY = 0;
-                    break;
-                case 1: // right
-                    startX = rect.width;
-                    startY = Math.random() * rect.height;
-                    break;
-                case 2: // bottom
-                    startX = Math.random() * rect.width;
-                    startY = rect.height;
-                    break;
-                case 3: // left
-                    startX = 0;
-                    startY = Math.random() * rect.height;
-                    break;
-            }
-
-            // 粒子初始位置（相对于卡牌）
-            particle.style.left = `${startX}px`;
-            particle.style.top = `${startY}px`;
-
-            // 飞行方向
-            const angle = Math.random() * 360;
-            const distance = Math.random() * (size * 0.6) + size * 0.4; // 飞行距离
-            const duration = Math.random() * 0.6 + 0.6;
-
-            // 设置CSS变量
-            particle.style.setProperty("--angle", `${angle}deg`);
-            particle.style.setProperty("--distance", `${distance}px`);
-            particle.style.animationDuration = `${duration}s`;
-
-            // 渐变色
-            particle.style.background = `radial-gradient(circle, ${mainColor}, ${this._shadeColor(
-                mainColor,
-                -40
-            )})`;
-
-            particleContainer.appendChild(particle);
+    playParticleEffect() {
+        const particles = document.createElement("span");
+        particles.className = "particle-container";
+        particles.setAttribute("aria-hidden", "true");
+        const count = this.isLegend() ? 64 : 12;
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement("i");
+            const angle = (Math.PI * 2 * i) / count;
+            const distance = 35 + Math.random() * (this.isLegend() ? 95 : 40);
+            particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+            particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+            particle.style.setProperty("--duration", `${600 + Math.random() * 450}ms`);
+            particles.appendChild(particle);
         }
-
-        // 动画结束后移除
-        setTimeout(() => {
-            particleContainer.remove();
-        }, 4000);
-    }
-
-    // 辅助函数：颜色加深
-    _shadeColor(color, percent) {
-        let f = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(color);
-        if (!f) return color;
-        let r = parseInt(f[1], 16),
-            g = parseInt(f[2], 16),
-            b = parseInt(f[3], 16);
-        return `rgb(${Math.min(255, r + (r * percent) / 100)}, ${Math.min(
-            255,
-            g + (g * percent) / 100
-        )}, ${Math.min(255, b + (b * percent) / 100)})`;
+        this.cardElement.appendChild(particles);
+        setTimeout(() => particles.remove(), 1500);
     }
 }

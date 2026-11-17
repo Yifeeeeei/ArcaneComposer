@@ -2,9 +2,11 @@
 <html lang="zh-CN">
     <head>
         <meta charset="UTF-8" />
+        <meta name="theme-color" content="#0d1012" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-        <title>ArcaneComposer</title>
+        <title>卡牌构筑 · 奥术纪元</title>
+        <link rel="stylesheet" href="./styles/world-theme.css" />
         <link rel="stylesheet" href="./styles/style.css" />
 
         <script defer src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -157,16 +159,20 @@
         <img id="popup_img" hidden />
 
         <header class="app-header">
-            <div class="brand-lockup">
-                <span>Era of Arcane</span>
-                <strong>ArcaneComposer</strong>
+            <div class="masthead">
+                <a class="world-brand" href="https://yifeeeeei.github.io/EraOfArcane/" aria-label="奥术纪元主页">
+                    <img src="./resources/theme/emblem.png" alt="" width="52" height="52" />
+                    <span>奥术纪元<small>Era of Arcane</small></span>
+                </a>
+                <span class="edition">卡牌构筑</span>
+                <a class="world-link" href="https://yifeeeeei.github.io/EraOfArcane/" id="rules">主页 ↗</a>
             </div>
             <nav class="app-nav" aria-label="工具导航">
-                <a href="https://yifeeeeei.github.io/EraOfArcane/" target="_blank" id="rules">主页</a>
+                <a href="./" aria-current="page">卡牌构筑</a>
                 <a href="https://yifeeeeei.github.io/EraOfArcane/htmls/Keywords.html" target="_blank" id="keywords">关键词</a>
                 <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3155709993" target="_blank" id="tts_mod">TTS模组</a>
-                <a href="./Arena/" target="_blank" id="go_to_arena">竞技场</a>
-                <a href="./Packer/" target="_blank" id="go_to_packer">开包模拟</a>
+                <a href="./Arena/" id="go_to_arena">竞技场</a>
+                <a href="./Packer/" id="go_to_packer">开包模拟</a>
                 <button type="button" class="nav-button" onclick="open_prebuilt_decks_selector()">预组卡组</button>
                 <button type="button" class="nav-button" onclick="open_local_decks_panel()">本地卡组</button>
                 <button type="button" id="update_notice_button" class="nav-button notice-button" onclick="open_update_notice()">公告</button>

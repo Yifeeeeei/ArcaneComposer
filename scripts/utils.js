@@ -1664,31 +1664,31 @@ function draw_bar_plot(canvas, data, labels, chart_reference, title = "") {
                 datasets: [
                     {
                         data: data,
-                        backgroundColor: "rgba(216, 177, 93, 0.72)",
-                        borderColor: "rgba(246, 239, 228, 0.5)",
+                        backgroundColor: "rgba(201, 171, 112, 0.72)",
+                        borderColor: "rgba(221, 213, 197, 0.5)",
                         borderWidth: 1,
                     },
                 ],
             },
             options: {
-                color: "rgba(246, 239, 228, 0.74)",
+                color: "rgba(221, 213, 197, 0.74)",
                 maintainAspectRatio: false,
                 scales: {
                     x: {
                         grid: {
-                            color: "rgba(246, 239, 228, 0.08)",
+                            color: "rgba(221, 213, 197, 0.08)",
                         },
                         ticks: {
-                            color: "rgba(246, 239, 228, 0.68)",
+                            color: "rgba(221, 213, 197, 0.68)",
                         },
                     },
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: "rgba(246, 239, 228, 0.08)",
+                            color: "rgba(221, 213, 197, 0.08)",
                         },
                         ticks: {
-                            color: "rgba(246, 239, 228, 0.68)",
+                            color: "rgba(221, 213, 197, 0.68)",
                             stepSize: 1, // Set the step size to 1 to ensure only integers are shown
                             callback: function (value) {
                                 if (Number.isInteger(value)) {
@@ -1705,7 +1705,7 @@ function draw_bar_plot(canvas, data, labels, chart_reference, title = "") {
                     title: {
                         display: true, // Show the title
                         text: title, // Set the title text
-                        color: "rgba(246, 239, 228, 0.86)",
+                        color: "rgba(221, 213, 197, 0.86)",
                     },
                 },
             },
