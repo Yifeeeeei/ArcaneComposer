@@ -99,3 +99,14 @@ test('rejects impossible saved rare counts', async () => {
     assert.equal(Number(sim.element('rare_count').textContent), 0);
     assert.equal(Number(sim.element('pack_count').textContent), 0);
 });
+
+test('composer and pack simulator load card images directly from GitHub with normalized paths', async () => {
+    const info = {number:'4111001', name:'测试卡牌', output_path:'output\\基础包\\人物\\火\\4111001.jpg'};
+    const expected = 'https://raw.githubusercontent.com/Yifeeeeei/ArcaneImages/main/' + encodeURI('output/基础包/人物/火/4111001.jpg');
+    const utils = fs.readFileSync(path.join(__dirname, '../../scripts/utils.js'), 'utf8');
+    const composerUrl = vm.runInNewContext(utils + '\nget_image_src(info)', {info});
+    assert.equal(composerUrl, expected);
+    const sim = await simulator();
+    sim.context.info = info;
+    assert.equal(sim.run('new CardObject(info, 0, () => {}, () => {}).frontElement.src'), expected);
+});

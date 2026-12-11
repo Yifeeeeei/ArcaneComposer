@@ -1086,7 +1086,7 @@ async function setup_update_notice() {
     }
 
     const noticeText = await readTextFile(
-        "https://yifeeeeei.github.io/ArcaneImages/update.txt"
+        "https://raw.githubusercontent.com/Yifeeeeei/ArcaneImages/main/update.txt"
     );
 
     if (noticeText == null || noticeText.trim() === "") {
@@ -1236,7 +1236,7 @@ function get_dummy_img_src(card_info) {
 }
 
 function get_image_src(card_info) {
-    return "https://yifeeeeei.github.io/ArcaneImages/" + card_info.output_path;
+    return "https://raw.githubusercontent.com/Yifeeeeei/ArcaneImages/main/" + encodeURI(card_info.output_path.replace(/\\/g, "/"));
 }
 
 function get_img_element_by_card_info(card_info) {

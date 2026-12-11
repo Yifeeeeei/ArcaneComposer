@@ -37,7 +37,7 @@ class CardObject {
             fallback.hidden = false;
             fallback.textContent = `${info.name}\n卡图暂未载入`;
         });
-        this.frontElement.src = `${imageRepoBase}/${info.output_path}`;
+        this.frontElement.src = `${imageRepoBase}/${encodeURI(info.output_path.replace(/\\/g, "/"))}`;
         front.append(fallback, this.frontElement);
         card.append(back, front);
 

@@ -1,4 +1,4 @@
-const imageRepoBase = "https://yifeeeeei.github.io/ArcaneImages";
+const imageRepoBase = "https://raw.githubusercontent.com/Yifeeeeei/ArcaneImages/main";
 const table = document.querySelector(".opening-table");
 const container = document.getElementById("pack_cards");
 const openButton = document.getElementById("openpack");
